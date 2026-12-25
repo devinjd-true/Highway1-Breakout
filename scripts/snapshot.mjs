@@ -7,13 +7,24 @@ import { chromium } from 'playwright-core';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
+const CARS_MANIFEST_PATH = path.join(ROOT, 'public', 'assets', 'cars-manifest.json');
 const BASE_PREFIX = '/Highway1-Breakout/';
 const ARTIFACT_DIR =
   '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/4d1047b1-99ab-4211-b1ac-f2dd1fa19a33';
 
 const roundArgIdx = process.argv.indexOf('--round');
-const roundNum = roundArgIdx >= 0 ? process.argv[roundArgIdx + 1] : '1';
-const outDir = path.join(ARTIFACT_DIR, `snapshots-round${roundNum}`);
+const roundNum = roundArgIdx >= 0 && process.argv[roundArgIdx + 1] ? process.argv[roundArgIdx + 1] : '1';
+const outDir = path.join(ARTIFACT_DIR, `snapshots-swarm-round${roundNum}`);
+
+const FALLBACK_CAR_IDS = [
+  'ferrari_458',
+  'porsche_911_4s',
+  'porsche_930_turbo',
+  'lamborghini_urus',
+  'bmw_m5_f90',
+  'bmw_m3_gtr',
+  'datsun_240z',
+];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -24,11 +35,17 @@ const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
   '.glb': 'model/gltf-binary',
   '.gltf': 'model/gltf+json',
+  '.bin': 'application/octet-stream',
   '.wasm': 'application/wasm',
   '.hdr': 'application/octet-stream',
+  '.ktx2': 'image/ktx2',
 };
 
 function startStaticServer() {
@@ -44,7 +61,7 @@ function startStaticServer() {
         let rel = reqUrl.slice('/Highway1-Breakout'.length);
         if (!rel || rel === '/') rel = '/index.html';
         const filePath = path.join(DIST_DIR, decodeURIComponent(rel));
-        if (!filePath.startsWith(DIST_DIR)) {
+        if (!filePath.startsWith(DIST_DIR + path.sep) && filePath !== DIST_DIR) {
           res.writeHead(403);
           res.end('Forbidden');
           return;
@@ -65,14 +82,52 @@ function startStaticServer() {
   });
 }
 
-const STAGES = [
-  { name: 'garage', file: '01_garage_closeup.png', waitMs: 1200 },
-  { name: 'sunset-curve', file: '02_sunset_curve.png', waitMs: 900 },
-  { name: 'bixby-bridge', file: '03_bixby_bridge.png', waitMs: 900 },
-  { name: 'drift-nitro', file: '04_drift_nitro.png', waitMs: 1200 },
-  { name: 'neon-police', file: '05_neon_police.png', waitMs: 1400 },
-  { name: 'pause-menu', file: '06_pause_menu.png', waitMs: 700 },
-];
+async function buildStages() {
+  let carEntries = [];
+  try {
+    const raw = JSON.parse(await fs.readFile(CARS_MANIFEST_PATH, 'utf8'));
+    if (Array.isArray(raw.cars) && raw.cars.length > 0) {
+      carEntries = raw.cars
+        .filter((c) => c && typeof c.id === 'string' && c.id.trim())
+        .map((c) => ({ id: c.id.trim(), sizeBytes: Number(c.sizeBytes) || 0 }));
+      console.log(`Loaded ${carEntries.length} cars from public/assets/cars-manifest.json`);
+    }
+  } catch {
+    // Graceful fallback when manifest is unavailable.
+  }
+  if (carEntries.length === 0) {
+    carEntries = FALLBACK_CAR_IDS.map((id) => ({ id, sizeBytes: 0 }));
+    console.log(`Fallback car list active (${carEntries.length} known IDs)`);
+  }
+
+  const carStages = carEntries.map((car, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    const waitMs = car.sizeBytes > 6_000_000 ? 3400 : 2800;
+    return {
+      name: `car:${car.id}`,
+      file: `${num}_car_${car.id}.png`,
+      waitMs,
+    };
+  });
+
+  const worldStartIdx = Math.max(8, carStages.length + 1);
+  const worldDefs = [
+    { name: 'spawn-plaza', slug: 'spawn_idle_plaza', waitMs: 2000 },
+    { name: 'ignition-startup', slug: 'ignition_crank', waitMs: 1400 },
+    { name: 'pch-wide', slug: 'pch_wide_highway', waitMs: 1800 },
+    { name: 'bixby-bridge', slug: 'bigsur_bixby_sunset', waitMs: 2200 },
+    { name: 'carmel-town', slug: 'carmel_village', waitMs: 2200 },
+    { name: 'police-pursuit', slug: 'wanted_chase_neon', waitMs: 2600 },
+    { name: 'pause-menu', slug: 'pause_menu', waitMs: 1200 },
+  ];
+  const worldStages = worldDefs.map((w, idx) => ({
+    name: w.name,
+    file: `${String(worldStartIdx + idx).padStart(2, '0')}_${w.slug}.png`,
+    waitMs: w.waitMs,
+  }));
+
+  return [...carStages, ...worldStages];
+}
 
 async function waitFrames(page, n = 4) {
   await page.evaluate(
@@ -91,7 +146,8 @@ async function waitFrames(page, n = 4) {
 
 async function main() {
   await fs.mkdir(outDir, { recursive: true });
-  console.log(`=== Capturing Visual Critique Round ${roundNum} -> ${outDir} ===`);
+  const stages = await buildStages();
+  console.log(`=== Capturing Swarm Visual Critique Round ${roundNum} (${stages.length} shots) -> ${outDir} ===`);
 
   const { server, port } = await startStaticServer();
   const url = `http://127.0.0.1:${port}${BASE_PREFIX}`;
@@ -100,6 +156,7 @@ async function main() {
   const consoleErrors = [];
   const pageErrors = [];
   const failedRequests = [];
+  const invariantErrors = [];
   let browser;
 
   try {
@@ -118,7 +175,10 @@ async function main() {
       ],
     });
 
-    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+      deviceScaleFactor: 1,
+    });
     const page = await context.newPage();
 
     page.on('console', (msg) => {
@@ -140,33 +200,65 @@ async function main() {
 
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForFunction(() => Boolean(window.__GAME_DEBUG__?.isReady?.()), { timeout: 60000 });
-    // Let initial GLBs, HDRI, and textures settle nicely
-    await page.waitForTimeout(3000);
-    await waitFrames(page, 3);
+    await page.waitForTimeout(3600);
+    await waitFrames(page, 4);
 
-    for (const st of STAGES) {
+    for (const st of stages) {
       await page.evaluate((stageName) => window.__GAME_DEBUG__?.setStage(stageName), st.name);
       await page.waitForTimeout(st.waitMs);
-      await waitFrames(page, 3);
+      await waitFrames(page, 4);
       const outPath = path.join(outDir, st.file);
-      await page.screenshot({ path: outPath, timeout: 45000 });
+      await page.screenshot({ path: outPath, timeout: 60000 });
       const info = await page.evaluate(() => window.__GAME_DEBUG__?.getState?.());
       console.log(`  [SHOT] ${st.file} | state=${JSON.stringify(info)}`);
+
+      if (st.name === 'spawn-plaza') {
+        if (
+          info?.speedKmh !== 0 ||
+          info?.ignitionState !== 'off' ||
+          info?.wantedStars !== 0 ||
+          info?.activePoliceCount !== 0
+        ) {
+          const msg = `[FAIL -> Worker 4] Spawn plaza invariant failed: ${JSON.stringify(info)}`;
+          console.error(`  ${msg}`);
+          invariantErrors.push(msg);
+        } else {
+          console.log('  [PASS] Spawn plaza: stationary, ignition OFF, 0 stars, 0 police');
+        }
+      }
+      if (st.name === 'pause-menu' && info?.phase !== 'paused') {
+        const msg = `[FAIL -> Worker 4/5] pause-menu stage did not enter phase="paused": ${JSON.stringify(info)}`;
+        console.error(`  ${msg}`);
+        invariantErrors.push(msg);
+      }
     }
 
     console.log('\n=== Telemetry Summary ===');
-    console.log(`Console errors: ${consoleErrors.length}`);
-    for (const e of consoleErrors) console.error('  CONSOLE ERR:', e);
-    console.log(`Page errors: ${pageErrors.length}`);
-    for (const e of pageErrors) console.error('  PAGE ERR:', e);
-    console.log(`Failed requests (>=400): ${failedRequests.length}`);
-    for (const r of failedRequests) console.error('  HTTP ERR:', r);
+    console.log(`Output directory:      ${outDir}`);
+    console.log(`Screenshots captured:  ${stages.length}`);
+    console.log(`Console errors:        ${consoleErrors.length}`);
+    if (consoleErrors.length > 0) {
+      consoleErrors.forEach((e, i) => console.log(`  console[${i}]: ${e}`));
+    }
+    console.log(`Page errors:           ${pageErrors.length}`);
+    if (pageErrors.length > 0) {
+      pageErrors.forEach((e, i) => console.log(`  pageerr[${i}]: ${e}`));
+    }
+    console.log(`Failed requests >=400: ${failedRequests.length}`);
+    if (failedRequests.length > 0) {
+      failedRequests.forEach((e, i) => console.log(`  http[${i}]: ${e}`));
+    }
+    console.log(`Invariant failures:    ${invariantErrors.length}`);
+    if (invariantErrors.length > 0) {
+      invariantErrors.forEach((e, i) => console.log(`  inv[${i}]: ${e}`));
+    }
 
-    if (failedRequests.length > 0 || pageErrors.length > 0) {
+    if (failedRequests.length > 0 || pageErrors.length > 0 || invariantErrors.length > 0) {
       process.exitCode = 1;
     }
   } finally {
     if (browser) await browser.close();
+    server.closeAllConnections?.();
     server.close();
   }
 }

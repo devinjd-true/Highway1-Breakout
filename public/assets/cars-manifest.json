@@ -1,0 +1,764 @@
+{
+  "version": "2.0.0",
+  "generatedAt": "2026-12-25T09:45:57.257Z",
+  "blenderVersion": "4.0.2",
+  "cars": [
+    {
+      "id": "ferrari_458",
+      "brand": "Ferrari",
+      "model": "458 Italia",
+      "name": "Ferrari 458 Italia",
+      "year": 2015,
+      "subtitle": "4.5L NA V8 · 中置后驱海岸超跑",
+      "tag": "SUPERCAR",
+      "plate": "8FER458",
+      "modelPath": "assets/cars/ferrari_458.glb",
+      "triangles": 116842,
+      "sizeBytes": 867624,
+      "bounds": {
+        "min": [
+          -1.1277,
+          0,
+          -2.2658
+        ],
+        "max": [
+          1.1277,
+          1.2354,
+          2.2658
+        ],
+        "size": [
+          2.2554,
+          1.2354,
+          4.5316
+        ]
+      },
+      "wheelNodes": {
+        "fl": [
+          "wheel_fl"
+        ],
+        "fr": [
+          "wheel_fr"
+        ],
+        "rl": [
+          "wheel_rl"
+        ],
+        "rr": [
+          "wheel_rr"
+        ]
+      },
+      "materialSlots": {
+        "paint": [
+          "mat_body_paint"
+        ],
+        "glass": [
+          "mat_glass_dark"
+        ],
+        "tire": [
+          "mat_tire_rubber"
+        ],
+        "rim": [
+          "mat_rim_alloy"
+        ],
+        "headlight": [
+          "mat_headlight_emissive"
+        ],
+        "taillight": [
+          "mat_taillight_emissive"
+        ]
+      },
+      "plateMount": {
+        "front": [
+          0,
+          0.42,
+          2.2808
+        ],
+        "rear": [
+          0,
+          0.56,
+          -2.2808
+        ]
+      },
+      "exhaustOffsets": [
+        [
+          -0.14,
+          0.34,
+          2.22
+        ],
+        [
+          0,
+          0.34,
+          2.23
+        ],
+        [
+          0.14,
+          0.34,
+          2.22
+        ]
+      ],
+      "defaultPaint": "rosso",
+      "paints": [
+        "rosso",
+        "pacific",
+        "obsidian",
+        "sunset",
+        "pearl"
+      ],
+      "specs": {
+        "hp": 562,
+        "topSpeedKmh": 325,
+        "topSpeedMs": 91,
+        "accel": 94,
+        "drift": 88,
+        "handling": 96,
+        "mass": 1,
+        "accelRate": 25,
+        "brakeRate": 44,
+        "grip": 12.2,
+        "driftGrip": 4.6,
+        "nitroBonus": 18
+      },
+      "sourceAttribution": "MIT (three.js examples)",
+      "blenderPolished": true
+    },
+    {
+      "id": "porsche_911_4s",
+      "brand": "Porsche",
+      "model": "911 Carrera 4S",
+      "name": "Porsche 911 Carrera 4S",
+      "year": 2020,
+      "subtitle": "3.0L H6 双涡轮 · 全轮驱动 GT 标杆",
+      "tag": "SPORTS GT",
+      "plate": "7P9114S",
+      "modelPath": "assets/cars/porsche_911_4s.glb",
+      "triangles": 115430,
+      "sizeBytes": 533288,
+      "bounds": {
+        "min": [
+          -1.0219,
+          0,
+          -2.26
+        ],
+        "max": [
+          1.0219,
+          1.2992,
+          2.26
+        ],
+        "size": [
+          2.0438,
+          1.2992,
+          4.52
+        ]
+      },
+      "wheelNodes": {
+        "fl": [],
+        "fr": [],
+        "rl": [],
+        "rr": []
+      },
+      "materialSlots": {
+        "paint": [
+          "mat_body_paint"
+        ],
+        "glass": [
+          "mat_glass_dark"
+        ],
+        "tire": [
+          "mat_tire_rubber"
+        ],
+        "rim": [
+          "mat_rim_alloy"
+        ],
+        "headlight": [
+          "mat_headlight_emissive"
+        ],
+        "taillight": [
+          "mat_taillight_emissive"
+        ]
+      },
+      "plateMount": {
+        "front": [
+          0,
+          0.38,
+          2.275
+        ],
+        "rear": [
+          0,
+          0.48,
+          -2.275
+        ]
+      },
+      "exhaustOffsets": [
+        [
+          -0.58,
+          0.3,
+          2.18
+        ],
+        [
+          0.58,
+          0.3,
+          2.18
+        ]
+      ],
+      "defaultPaint": "pearl",
+      "paints": [
+        "rosso",
+        "pacific",
+        "obsidian",
+        "sunset",
+        "pearl"
+      ],
+      "specs": {
+        "hp": 443,
+        "topSpeedKmh": 308,
+        "topSpeedMs": 86,
+        "accel": 92,
+        "drift": 86,
+        "handling": 97,
+        "mass": 1.06,
+        "accelRate": 24.5,
+        "brakeRate": 44,
+        "grip": 13,
+        "driftGrip": 4.8,
+        "nitroBonus": 17
+      },
+      "sourceAttribution": "CC-BY-SA-4.0 (Karol Miklas via Prajyot-Desai/AutoVerse)",
+      "blenderPolished": true
+    },
+    {
+      "id": "porsche_930_turbo",
+      "brand": "Porsche",
+      "model": "911 (930) Turbo",
+      "name": "Porsche 911 (930) Turbo",
+      "year": 1975,
+      "subtitle": "风冷涡轮传奇 · 经典鲸尾宽体",
+      "tag": "CLASSIC",
+      "plate": "9P930TB",
+      "modelPath": "assets/cars/porsche_930_turbo.glb",
+      "triangles": 39297,
+      "sizeBytes": 362248,
+      "bounds": {
+        "min": [
+          -0.953,
+          0,
+          -2.145
+        ],
+        "max": [
+          0.953,
+          1.6424,
+          2.145
+        ],
+        "size": [
+          1.906,
+          1.6424,
+          4.29
+        ]
+      },
+      "wheelNodes": {
+        "fl": [],
+        "fr": [],
+        "rl": [],
+        "rr": []
+      },
+      "materialSlots": {
+        "paint": [
+          "mat_body_paint"
+        ],
+        "glass": [
+          "mat_glass_dark"
+        ],
+        "tire": [
+          "mat_tire_rubber"
+        ],
+        "rim": [
+          "mat_rim_alloy"
+        ],
+        "headlight": [
+          "mat_headlight_emissive"
+        ],
+        "taillight": [
+          "mat_taillight_emissive"
+        ]
+      },
+      "plateMount": {
+        "front": [
+          0,
+          0.42,
+          2.16
+        ],
+        "rear": [
+          0,
+          0.5,
+          -2.16
+        ]
+      },
+      "exhaustOffsets": [
+        [
+          -0.48,
+          0.28,
+          2.08
+        ]
+      ],
+      "defaultPaint": "obsidian",
+      "paints": [
+        "rosso",
+        "pacific",
+        "obsidian",
+        "sunset",
+        "pearl"
+      ],
+      "specs": {
+        "hp": 260,
+        "topSpeedKmh": 285,
+        "topSpeedMs": 79,
+        "accel": 82,
+        "drift": 94,
+        "handling": 88,
+        "mass": 0.94,
+        "accelRate": 21.5,
+        "brakeRate": 38,
+        "grip": 10.6,
+        "driftGrip": 3.9,
+        "nitroBonus": 17
+      },
+      "sourceAttribution": "Open-source mirror (begmuhommet/car-configurator)",
+      "blenderPolished": true
+    },
+    {
+      "id": "lamborghini_urus",
+      "brand": "Lamborghini",
+      "model": "Urus",
+      "name": "Lamborghini Urus",
+      "year": 2022,
+      "subtitle": "4.0L V8 双涡轮 · 旗舰超级 SUV",
+      "tag": "SUPER SUV",
+      "plate": "8URUS65",
+      "modelPath": "assets/cars/lamborghini_urus.glb",
+      "triangles": 114953,
+      "sizeBytes": 632844,
+      "bounds": {
+        "min": [
+          -1.129,
+          0,
+          -2.555
+        ],
+        "max": [
+          1.129,
+          1.6227,
+          2.555
+        ],
+        "size": [
+          2.258,
+          1.6227,
+          5.11
+        ]
+      },
+      "wheelNodes": {
+        "fl": [
+          "wheel_fl"
+        ],
+        "fr": [
+          "wheel_fr"
+        ],
+        "rl": [
+          "wheel_rl"
+        ],
+        "rr": [
+          "wheel_rr"
+        ]
+      },
+      "materialSlots": {
+        "paint": [
+          "mat_body_paint"
+        ],
+        "glass": [
+          "mat_glass_dark"
+        ],
+        "tire": [
+          "mat_tire_rubber"
+        ],
+        "rim": [
+          "mat_rim_alloy"
+        ],
+        "headlight": [
+          "mat_headlight_emissive"
+        ],
+        "taillight": [
+          "mat_taillight_emissive"
+        ]
+      },
+      "plateMount": {
+        "front": [
+          0,
+          0.58,
+          2.57
+        ],
+        "rear": [
+          0,
+          0.9,
+          -2.57
+        ]
+      },
+      "exhaustOffsets": [
+        [
+          -0.68,
+          0.36,
+          2.48
+        ],
+        [
+          -0.54,
+          0.36,
+          2.48
+        ],
+        [
+          0.54,
+          0.36,
+          2.48
+        ],
+        [
+          0.68,
+          0.36,
+          2.48
+        ]
+      ],
+      "defaultPaint": "sunset",
+      "paints": [
+        "rosso",
+        "pacific",
+        "obsidian",
+        "sunset",
+        "pearl"
+      ],
+      "specs": {
+        "hp": 641,
+        "topSpeedKmh": 305,
+        "topSpeedMs": 85,
+        "accel": 90,
+        "drift": 80,
+        "handling": 86,
+        "mass": 1.55,
+        "accelRate": 23.8,
+        "brakeRate": 40,
+        "grip": 11.4,
+        "driftGrip": 4.5,
+        "nitroBonus": 17
+      },
+      "sourceAttribution": "CC-BY-NC-4.0 (Steven Grey via begmuhommet/car-configurator)",
+      "blenderPolished": true
+    },
+    {
+      "id": "bmw_m5_f90",
+      "brand": "BMW",
+      "model": "M5 (F90)",
+      "name": "BMW M5 (F90)",
+      "year": 2018,
+      "subtitle": "4.4L 双涡轮 V8 · M xDrive 西装暴徒",
+      "tag": "SPORTS SEDAN",
+      "plate": "8BMWM5F",
+      "modelPath": "assets/cars/bmw_m5_f90.glb",
+      "triangles": 66731,
+      "sizeBytes": 774724,
+      "bounds": {
+        "min": [
+          -1.068,
+          0,
+          -2.48
+        ],
+        "max": [
+          1.068,
+          1.5244,
+          2.48
+        ],
+        "size": [
+          2.136,
+          1.5244,
+          4.96
+        ]
+      },
+      "wheelNodes": {
+        "fl": [
+          "wheel_fl"
+        ],
+        "fr": [
+          "wheel_fr"
+        ],
+        "rl": [
+          "wheel_rl"
+        ],
+        "rr": [
+          "wheel_rr"
+        ]
+      },
+      "materialSlots": {
+        "paint": [
+          "mat_body_paint"
+        ],
+        "glass": [
+          "mat_glass_dark"
+        ],
+        "tire": [
+          "mat_tire_rubber"
+        ],
+        "rim": [
+          "mat_rim_alloy"
+        ],
+        "headlight": [
+          "mat_headlight_emissive"
+        ],
+        "taillight": [
+          "mat_taillight_emissive"
+        ]
+      },
+      "plateMount": {
+        "front": [
+          0,
+          0.46,
+          2.495
+        ],
+        "rear": [
+          0,
+          0.72,
+          -2.495
+        ]
+      },
+      "exhaustOffsets": [
+        [
+          -0.66,
+          0.32,
+          2.4
+        ],
+        [
+          0.66,
+          0.32,
+          2.4
+        ]
+      ],
+      "defaultPaint": "pacific",
+      "paints": [
+        "rosso",
+        "pacific",
+        "obsidian",
+        "sunset",
+        "pearl"
+      ],
+      "specs": {
+        "hp": 600,
+        "topSpeedKmh": 305,
+        "topSpeedMs": 85,
+        "accel": 93,
+        "drift": 90,
+        "handling": 90,
+        "mass": 1.38,
+        "accelRate": 24.4,
+        "brakeRate": 41,
+        "grip": 11.8,
+        "driftGrip": 4.2,
+        "nitroBonus": 18
+      },
+      "sourceAttribution": "CC-BY-NC-4.0 (Outlaw Games via SriramDivi1/BMW-Landing-Page)",
+      "blenderPolished": true
+    },
+    {
+      "id": "bmw_m3_gtr",
+      "brand": "BMW",
+      "model": "M3 GTR (E46)",
+      "name": "BMW M3 GTR (E46)",
+      "year": 2005,
+      "subtitle": "4.0L 赛车 V8 · 经典赛道宽体原型",
+      "tag": "RACE GT",
+      "plate": "9M3GTRE",
+      "modelPath": "assets/cars/bmw_m3_gtr.glb",
+      "triangles": 83722,
+      "sizeBytes": 546132,
+      "bounds": {
+        "min": [
+          -0.9524,
+          0,
+          -2.305
+        ],
+        "max": [
+          0.9524,
+          1.3303,
+          2.305
+        ],
+        "size": [
+          1.9048,
+          1.3303,
+          4.61
+        ]
+      },
+      "wheelNodes": {
+        "fl": [],
+        "fr": [],
+        "rl": [],
+        "rr": []
+      },
+      "materialSlots": {
+        "paint": [
+          "mat_body_paint"
+        ],
+        "glass": [
+          "mat_glass_dark"
+        ],
+        "tire": [
+          "mat_tire_rubber"
+        ],
+        "rim": [
+          "mat_rim_alloy"
+        ],
+        "headlight": [
+          "mat_headlight_emissive"
+        ],
+        "taillight": [
+          "mat_taillight_emissive"
+        ]
+      },
+      "plateMount": {
+        "front": [
+          0,
+          0.38,
+          2.32
+        ],
+        "rear": [
+          0,
+          0.62,
+          -2.32
+        ]
+      },
+      "exhaustOffsets": [
+        [
+          -0.52,
+          0.3,
+          2.24
+        ],
+        [
+          0.52,
+          0.3,
+          2.24
+        ]
+      ],
+      "defaultPaint": "pacific",
+      "paints": [
+        "rosso",
+        "pacific",
+        "obsidian",
+        "sunset",
+        "pearl"
+      ],
+      "specs": {
+        "hp": 493,
+        "topSpeedKmh": 316,
+        "topSpeedMs": 88,
+        "accel": 92,
+        "drift": 95,
+        "handling": 95,
+        "mass": 1.02,
+        "accelRate": 24.8,
+        "brakeRate": 43,
+        "grip": 12.6,
+        "driftGrip": 4.1,
+        "nitroBonus": 19
+      },
+      "sourceAttribution": "CC-BY-NC-SA-4.0 (OUTPISTON via Srinkk/bmw-drive-reveal)",
+      "blenderPolished": true
+    },
+    {
+      "id": "datsun_240z",
+      "brand": "Datsun",
+      "model": "240Z (Fairlady Z)",
+      "name": "Datsun 240Z (Fairlady Z)",
+      "year": 1971,
+      "subtitle": "直六经典湾岸跑车 · 轻盈丝滑甩尾",
+      "tag": "JDM CLASSIC",
+      "plate": "7Z240CA",
+      "modelPath": "assets/cars/datsun_240z.glb",
+      "triangles": 115000,
+      "sizeBytes": 802852,
+      "bounds": {
+        "min": [
+          -0.8582,
+          0,
+          -2.0598
+        ],
+        "max": [
+          0.8582,
+          1.2554,
+          2.0598
+        ],
+        "size": [
+          1.7164,
+          1.2554,
+          4.1196
+        ]
+      },
+      "wheelNodes": {
+        "fl": [],
+        "fr": [],
+        "rl": [],
+        "rr": []
+      },
+      "materialSlots": {
+        "paint": [
+          "mat_body_paint"
+        ],
+        "glass": [
+          "mat_glass_dark"
+        ],
+        "tire": [
+          "mat_tire_rubber"
+        ],
+        "rim": [
+          "mat_rim_alloy"
+        ],
+        "headlight": [
+          "mat_headlight_emissive"
+        ],
+        "taillight": [
+          "mat_taillight_emissive"
+        ]
+      },
+      "plateMount": {
+        "front": [
+          0,
+          0.36,
+          2.0748
+        ],
+        "rear": [
+          0,
+          0.46,
+          -2.0748
+        ]
+      },
+      "exhaustOffsets": [
+        [
+          0.42,
+          0.25,
+          2.02
+        ]
+      ],
+      "defaultPaint": "sunset",
+      "paints": [
+        "rosso",
+        "pacific",
+        "obsidian",
+        "sunset",
+        "pearl"
+      ],
+      "specs": {
+        "hp": 151,
+        "topSpeedKmh": 265,
+        "topSpeedMs": 74,
+        "accel": 76,
+        "drift": 97,
+        "handling": 90,
+        "mass": 0.85,
+        "accelRate": 19.5,
+        "brakeRate": 36,
+        "grip": 10.2,
+        "driftGrip": 3.5,
+        "nitroBonus": 18
+      },
+      "sourceAttribution": "Open-source mirror (begmuhommet/car-configurator)",
+      "blenderPolished": true
+    }
+  ]
+}

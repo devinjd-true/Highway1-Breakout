@@ -1,7 +1,9 @@
 {
-  "generatedAt": "2026-12-25T05:06:28.262Z",
-  "totalFiles": 28,
-  "totalBytes": 16179833,
+  "version": "2.0.0",
+  "generatedAt": "2026-12-25T08:45:46.983Z",
+  "minPlayerCarTris": 15000,
+  "totalFiles": 24,
+  "totalBytes": 33881342,
   "assets": [
     {
       "path": "assets/draco/draco_decoder.wasm",
@@ -31,103 +33,88 @@
       "cached": true
     },
     {
-      "path": "assets/cars/ferrari.glb",
+      "path": "assets/cars/ferrari_458.glb",
       "kind": "glb",
       "category": "player-car",
+      "realModel": "Ferrari 458 Italia",
+      "plate": "8FER458",
+      "tris": 358788,
       "license": "MIT (three.js examples)",
       "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari.glb",
       "bytes": 1681572,
-      "cached": true
+      "cached": false
     },
     {
-      "path": "assets/cars/ferrari_ao.png",
-      "kind": "png",
-      "category": "player-car",
-      "license": "MIT (three.js examples)",
-      "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari_ao.png",
-      "bytes": 21407,
-      "cached": true
-    },
-    {
-      "path": "assets/cars/gtr.glb",
+      "path": "assets/cars/porsche_911_4s.glb",
       "kind": "glb",
       "category": "player-car",
-      "license": "Open-source Godot Arcade Car repo",
-      "source": "https://raw.githubusercontent.com/lucasthomaz97/Godot-Arcade-Car/main/assets/Nissan%20GTR.glb",
-      "bytes": 774684,
-      "cached": true
+      "realModel": "Porsche 911 Carrera 4S",
+      "plate": "7P9114S",
+      "tris": 652660,
+      "license": "CC-BY-SA-4.0 (Karol Miklas via Prajyot-Desai/AutoVerse)",
+      "source": "https://raw.githubusercontent.com/Prajyot-Desai/AutoVerse/main/public/models/porsche.glb",
+      "bytes": 4055076,
+      "cached": false
     },
     {
-      "path": "assets/cars/muscle_chassis.glb",
+      "path": "assets/cars/porsche_930_turbo.glb",
       "kind": "glb",
       "category": "player-car",
-      "license": "CC-BY-4.0 (Alexus16 via pmndrs/racing-game)",
-      "source": "https://raw.githubusercontent.com/pmndrs/racing-game/main/public/models/chassis-draco.glb",
-      "bytes": 42740,
-      "cached": true
+      "realModel": "Porsche 911 (930) Turbo",
+      "plate": "9P930TB",
+      "tris": 39297,
+      "license": "Open-source mirror (begmuhommet/car-configurator)",
+      "source": "https://raw.githubusercontent.com/begmuhommet/car-configurator/main/public/models/porsche.glb",
+      "bytes": 718424,
+      "cached": false
     },
     {
-      "path": "assets/cars/muscle_wheel.glb",
+      "path": "assets/cars/lamborghini_urus.glb",
       "kind": "glb",
       "category": "player-car",
-      "license": "CC-BY-4.0 (pmndrs/racing-game)",
-      "source": "https://raw.githubusercontent.com/pmndrs/racing-game/main/public/models/wheel-draco.glb",
-      "bytes": 4840,
-      "cached": true
+      "realModel": "Lamborghini Urus",
+      "plate": "8URUS65",
+      "tris": 108449,
+      "license": "CC-BY-NC-4.0 (Steven Grey via begmuhommet/car-configurator)",
+      "source": "https://raw.githubusercontent.com/begmuhommet/car-configurator/main/public/models/lambargini.glb",
+      "bytes": 491540,
+      "cached": false
     },
     {
-      "path": "assets/traffic/police.glb",
+      "path": "assets/cars/bmw_m5_f90.glb",
       "kind": "glb",
-      "category": "police",
-      "license": "CC0 1.0 (Kenney Car Kit)",
-      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/police.glb",
-      "bytes": 195336,
-      "cached": true
+      "category": "player-car",
+      "realModel": "BMW M5 (F90)",
+      "plate": "8BMWM5F",
+      "tris": 66731,
+      "license": "CC-BY-NC-4.0 (Outlaw Games via SriramDivi1/BMW-Landing-Page)",
+      "source": "https://raw.githubusercontent.com/SriramDivi1/BMW-Landing-Page/main/public/assets/BMW3DHero/2018_bmw_m5.glb",
+      "bytes": 5381332,
+      "cached": false
     },
     {
-      "path": "assets/traffic/sedan.glb",
+      "path": "assets/cars/bmw_m3_gtr.glb",
       "kind": "glb",
-      "category": "traffic",
-      "license": "CC0 1.0 (Kenney Car Kit)",
-      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/sedan.glb",
-      "bytes": 172216,
-      "cached": true
+      "category": "player-car",
+      "realModel": "BMW M3 GTR (E46)",
+      "plate": "9M3GTRE",
+      "tris": 83736,
+      "license": "CC-BY-NC-SA-4.0 (OUTPISTON via Srinkk/bmw-drive-reveal)",
+      "source": "https://raw.githubusercontent.com/Srinkk/bmw-drive-reveal/main/public/models/bmw_car.glb",
+      "bytes": 7255408,
+      "cached": false
     },
     {
-      "path": "assets/traffic/suv.glb",
+      "path": "assets/cars/datsun_240z.glb",
       "kind": "glb",
-      "category": "traffic",
-      "license": "CC0 1.0 (Kenney Car Kit)",
-      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/suv.glb",
-      "bytes": 207572,
-      "cached": true
-    },
-    {
-      "path": "assets/traffic/truck.glb",
-      "kind": "glb",
-      "category": "traffic",
-      "license": "CC0 1.0 (Kenney Car Kit)",
-      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/truck.glb",
-      "bytes": 176360,
-      "cached": true
-    },
-    {
-      "path": "assets/traffic/van.glb",
-      "kind": "glb",
-      "category": "traffic",
-      "license": "CC0 1.0 (Kenney Car Kit)",
-      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/van.glb",
-      "bytes": 175664,
-      "cached": true
-    },
-    {
-      "path": "assets/traffic/taxi.glb",
-      "kind": "glb",
-      "category": "traffic",
-      "license": "CC0 1.0 (Kenney Car Kit)",
-      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/taxi.glb",
-      "bytes": 175588,
-      "cached": true
+      "category": "player-car",
+      "realModel": "Datsun 240Z",
+      "plate": "7Z240CA",
+      "tris": 389120,
+      "license": "Open-source mirror (begmuhommet/car-configurator)",
+      "source": "https://raw.githubusercontent.com/begmuhommet/car-configurator/main/public/models/datsun.glb",
+      "bytes": 1746136,
+      "cached": false
     },
     {
       "path": "assets/traffic/cone.glb",
@@ -141,7 +128,7 @@
     {
       "path": "assets/traffic/Textures/colormap.png",
       "kind": "png",
-      "category": "traffic",
+      "category": "prop",
       "license": "CC0 1.0 (Kenney Car Kit)",
       "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/Textures/colormap.png",
       "bytes": 11988,
@@ -233,7 +220,6 @@
       "kind": "hdr",
       "category": "hdri",
       "license": "CC0 1.0 (Poly Haven: belfast_sunset_puresky)",
-      "source": "https://polyhaven.com/a/belfast_sunset_puresky",
       "bytes": 1190247,
       "cached": true
     },
@@ -242,7 +228,6 @@
       "kind": "hdr",
       "category": "hdri",
       "license": "CC0 1.0 (Poly Haven: kloofendal_48d_partly_cloudy_puresky)",
-      "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
       "bytes": 1435119,
       "cached": true
     },
@@ -251,7 +236,6 @@
       "kind": "hdr",
       "category": "hdri",
       "license": "CC0 1.0 (Poly Haven: blue_lagoon_night)",
-      "source": "https://polyhaven.com/a/blue_lagoon_night",
       "bytes": 1596565,
       "cached": true
     }

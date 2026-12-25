@@ -3,4 +3,7 @@ dist
 .DS_Store
 snapshots
 snapshots-round*
+snapshots-swarm-round*
+scripts/raw-cars/
 *.local
+

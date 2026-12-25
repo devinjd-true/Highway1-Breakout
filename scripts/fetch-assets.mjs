@@ -5,14 +5,41 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'public', 'assets');
+const MIN_PLAYER_CAR_TRIS = 15000;
 
-function validateBuffer(buf, kind) {
+function countGlbTriangles(buf) {
+  const jsonLen = buf.readUInt32LE(12);
+  const json = JSON.parse(buf.toString('utf8', 20, 20 + jsonLen));
+  let tris = 0;
+  for (const m of json.meshes || []) {
+    for (const p of m.primitives || []) {
+      if (p.indices !== undefined && json.accessors?.[p.indices]) {
+        tris += Math.floor(json.accessors[p.indices].count / 3);
+      } else if (p.attributes?.POSITION !== undefined && json.accessors?.[p.attributes.POSITION]) {
+        tris += Math.floor(json.accessors[p.attributes.POSITION].count / 3);
+      }
+    }
+  }
+  return { tris, extras: json.asset?.extras || {}, meshes: (json.meshes || []).length };
+}
+
+function validateBuffer(buf, kind, category) {
   if (!buf || buf.length === 0) return { ok: false, reason: 'empty buffer' };
   switch (kind) {
     case 'glb': {
       if (buf.length < 2048) return { ok: false, reason: `too small (${buf.length}B)` };
       const magic = buf.toString('ascii', 0, 4);
       if (magic !== 'glTF') return { ok: false, reason: `bad glTF magic: ${magic}` };
+      if (category === 'player-car') {
+        const info = countGlbTriangles(buf);
+        if (info.tris < MIN_PLAYER_CAR_TRIS) {
+          return {
+            ok: false,
+            reason: `low-poly rejected (${info.tris} tris < ${MIN_PLAYER_CAR_TRIS} min)`,
+          };
+        }
+        return { ok: true, tris: info.tris, meshes: info.meshes };
+      }
       return { ok: true };
     }
     case 'hdr': {
@@ -55,23 +82,22 @@ function validateBuffer(buf, kind) {
   }
 }
 
-async function fetchBufferWithFallback(urls, kind, label) {
+async function fetchBufferWithFallback(urls, kind, category, label) {
   let lastErr = '';
   for (const url of urls) {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(25000) });
+      const res = await fetch(url, { signal: AbortSignal.timeout(45000) });
       if (!res.ok) {
         lastErr = `HTTP ${res.status} from ${url}`;
         continue;
       }
-      const arr = new Uint8Array(await res.arrayBuffer());
-      const buf = Buffer.from(arr);
-      const check = validateBuffer(buf, kind);
+      const buf = Buffer.from(new Uint8Array(await res.arrayBuffer()));
+      const check = validateBuffer(buf, kind, category);
       if (!check.ok) {
         lastErr = `validation failed (${check.reason}) from ${url}`;
         continue;
       }
-      return { buf, url };
+      return { buf, url, meta: check };
     } catch (err) {
       lastErr = `${err.message} from ${url}`;
     }
@@ -91,7 +117,7 @@ async function resolvePolyHavenUrl(assetId, mapKey, resKey, ext, fallbackUrl) {
       if (url) urls.push(url);
     }
   } catch {
-    // fall through to direct CDN fallback
+    // fallback CDN
   }
   if (fallbackUrl) urls.push(fallbackUrl);
   return urls;
@@ -101,15 +127,19 @@ async function ensureAsset(entry, manifest) {
   const fullPath = path.join(OUT_DIR, entry.dest);
   await fs.mkdir(path.dirname(fullPath), { recursive: true });
 
-  // Idempotent skip if already downloaded & valid
   try {
     const existing = await fs.readFile(fullPath);
-    if (validateBuffer(existing, entry.kind).ok) {
-      console.log(`  [SKIP] ${entry.dest} (${(existing.length / 1024).toFixed(1)} KB)`);
+    const check = validateBuffer(existing, entry.kind, entry.category);
+    if (check.ok) {
+      const extra = check.tris ? ` | ${check.tris.toLocaleString()} tris` : '';
+      console.log(`  [SKIP] ${entry.dest} (${(existing.length / 1024).toFixed(1)} KB${extra})`);
       manifest.push({
         path: `assets/${entry.dest.replace(/\\/g, '/')}`,
         kind: entry.kind,
         category: entry.category,
+        realModel: entry.realModel,
+        plate: entry.plate,
+        tris: check.tris,
         license: entry.license,
         source: entry.sourceNote || entry.urls[0],
         bytes: existing.length,
@@ -122,13 +152,17 @@ async function ensureAsset(entry, manifest) {
   }
 
   const urls = typeof entry.resolve === 'function' ? await entry.resolve() : entry.urls;
-  const { buf, url } = await fetchBufferWithFallback(urls, entry.kind, entry.dest);
+  const { buf, url, meta } = await fetchBufferWithFallback(urls, entry.kind, entry.category, entry.dest);
   await fs.writeFile(fullPath, buf);
-  console.log(`  [OK]   ${entry.dest} (${(buf.length / 1024).toFixed(1)} KB) <- ${url}`);
+  const extra = meta.tris ? ` | ${meta.tris.toLocaleString()} tris` : '';
+  console.log(`  [OK]   ${entry.dest} (${(buf.length / 1024).toFixed(1)} KB${extra}) <- ${url}`);
   manifest.push({
     path: `assets/${entry.dest.replace(/\\/g, '/')}`,
     kind: entry.kind,
     category: entry.category,
+    realModel: entry.realModel,
+    plate: entry.plate,
+    tris: meta.tris,
     license: entry.license,
     source: url,
     bytes: buf.length,
@@ -137,8 +171,17 @@ async function ensureAsset(entry, manifest) {
 }
 
 async function main() {
-  console.log('=== Highway 1: Speed Breakout — Asset Pipeline ===');
+  console.log('=== Highway 1: Speed Breakout 2.0 — High-Poly Real Car Asset Pipeline ===');
   await fs.mkdir(OUT_DIR, { recursive: true });
+
+  // Remove deprecated boxy low-poly v1 player models if present
+  for (const oldFile of ['cars/gtr.glb', 'cars/muscle_chassis.glb', 'cars/muscle_wheel.glb', 'cars/ferrari.glb']) {
+    try {
+      await fs.rm(path.join(OUT_DIR, oldFile), { force: true });
+    } catch {
+      // ignore
+    }
+  }
 
   const dracoFiles = [
     { file: 'draco_decoder.wasm', kind: 'wasm' },
@@ -152,7 +195,6 @@ async function main() {
     'https://cdn.jsdelivr.net/gh/CagriCatik/RaceTrack@main/assets/kenney_car-kit/Models/GLB%20format/';
 
   const entries = [
-    // Draco decoders
     ...dracoFiles.map(({ file, kind }) => ({
       dest: `draco/${file}`,
       kind,
@@ -164,11 +206,13 @@ async function main() {
       ],
     })),
 
-    // Player sports cars
+    // 7 Verified High-Poly Real-World Player Cars (ALL >= 15,000 triangles!)
     {
-      dest: 'cars/ferrari.glb',
+      dest: 'cars/ferrari_458.glb',
       kind: 'glb',
       category: 'player-car',
+      realModel: 'Ferrari 458 Italia',
+      plate: '8FER458',
       license: 'MIT (three.js examples)',
       urls: [
         'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari.glb',
@@ -176,217 +220,125 @@ async function main() {
       ],
     },
     {
-      dest: 'cars/ferrari_ao.png',
-      kind: 'png',
+      dest: 'cars/porsche_911_4s.glb',
+      kind: 'glb',
       category: 'player-car',
-      license: 'MIT (three.js examples)',
+      realModel: 'Porsche 911 Carrera 4S',
+      plate: '7P9114S',
+      license: 'CC-BY-SA-4.0 (Karol Miklas via Prajyot-Desai/AutoVerse)',
       urls: [
-        'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari_ao.png',
-        'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r175/examples/models/gltf/ferrari_ao.png',
+        'https://raw.githubusercontent.com/Prajyot-Desai/AutoVerse/main/public/models/porsche.glb',
+        'https://cdn.jsdelivr.net/gh/Prajyot-Desai/AutoVerse@main/public/models/porsche.glb',
       ],
     },
     {
-      dest: 'cars/gtr.glb',
+      dest: 'cars/porsche_930_turbo.glb',
       kind: 'glb',
       category: 'player-car',
-      license: 'Open-source Godot Arcade Car repo',
+      realModel: 'Porsche 911 (930) Turbo',
+      plate: '9P930TB',
+      license: 'Open-source mirror (begmuhommet/car-configurator)',
       urls: [
-        'https://raw.githubusercontent.com/lucasthomaz97/Godot-Arcade-Car/main/assets/Nissan%20GTR.glb',
-        'https://cdn.jsdelivr.net/gh/lucasthomaz97/Godot-Arcade-Car@main/assets/Nissan%20GTR.glb',
+        'https://raw.githubusercontent.com/begmuhommet/car-configurator/main/public/models/porsche.glb',
+        'https://cdn.jsdelivr.net/gh/begmuhommet/car-configurator@main/public/models/porsche.glb',
       ],
     },
     {
-      dest: 'cars/muscle_chassis.glb',
+      dest: 'cars/lamborghini_urus.glb',
       kind: 'glb',
       category: 'player-car',
-      license: 'CC-BY-4.0 (Alexus16 via pmndrs/racing-game)',
+      realModel: 'Lamborghini Urus',
+      plate: '8URUS65',
+      license: 'CC-BY-NC-4.0 (Steven Grey via begmuhommet/car-configurator)',
       urls: [
-        'https://raw.githubusercontent.com/pmndrs/racing-game/main/public/models/chassis-draco.glb',
-        'https://cdn.jsdelivr.net/gh/pmndrs/racing-game@main/public/models/chassis-draco.glb',
+        'https://raw.githubusercontent.com/begmuhommet/car-configurator/main/public/models/lambargini.glb',
+        'https://cdn.jsdelivr.net/gh/begmuhommet/car-configurator@main/public/models/lambargini.glb',
       ],
     },
     {
-      dest: 'cars/muscle_wheel.glb',
+      dest: 'cars/bmw_m5_f90.glb',
       kind: 'glb',
       category: 'player-car',
-      license: 'CC-BY-4.0 (pmndrs/racing-game)',
+      realModel: 'BMW M5 (F90)',
+      plate: '8BMWM5F',
+      license: 'CC-BY-NC-4.0 (Outlaw Games via SriramDivi1/BMW-Landing-Page)',
       urls: [
-        'https://raw.githubusercontent.com/pmndrs/racing-game/main/public/models/wheel-draco.glb',
-        'https://cdn.jsdelivr.net/gh/pmndrs/racing-game@main/public/models/wheel-draco.glb',
+        'https://raw.githubusercontent.com/SriramDivi1/BMW-Landing-Page/main/public/assets/BMW3DHero/2018_bmw_m5.glb',
+        'https://cdn.jsdelivr.net/gh/SriramDivi1/BMW-Landing-Page@main/public/assets/BMW3DHero/2018_bmw_m5.glb',
+      ],
+    },
+    {
+      dest: 'cars/bmw_m3_gtr.glb',
+      kind: 'glb',
+      category: 'player-car',
+      realModel: 'BMW M3 GTR (E46)',
+      plate: '9M3GTRE',
+      license: 'CC-BY-NC-SA-4.0 (OUTPISTON via Srinkk/bmw-drive-reveal)',
+      urls: [
+        'https://raw.githubusercontent.com/Srinkk/bmw-drive-reveal/main/public/models/bmw_car.glb',
+        'https://cdn.jsdelivr.net/gh/Srinkk/bmw-drive-reveal@main/public/models/bmw_car.glb',
+      ],
+    },
+    {
+      dest: 'cars/datsun_240z.glb',
+      kind: 'glb',
+      category: 'player-car',
+      realModel: 'Datsun 240Z',
+      plate: '7Z240CA',
+      license: 'Open-source mirror (begmuhommet/car-configurator)',
+      urls: [
+        'https://raw.githubusercontent.com/begmuhommet/car-configurator/main/public/models/datsun.glb',
+        'https://cdn.jsdelivr.net/gh/begmuhommet/car-configurator@main/public/models/datsun.glb',
       ],
     },
 
-    // Traffic, police & destructible props (CC0 Kenney Car Kit)
-    ...['police.glb', 'sedan.glb', 'suv.glb', 'truck.glb', 'van.glb', 'taxi.glb', 'cone.glb'].map(
-      (file) => ({
-        dest: `traffic/${file}`,
-        kind: 'glb',
-        category: file === 'police.glb' ? 'police' : file === 'cone.glb' ? 'prop' : 'traffic',
-        license: 'CC0 1.0 (Kenney Car Kit)',
-        urls: [`${kenneyBase}${file}`, `${kenneyFallback}${file}`],
-      })
-    ),
+    // Knockable roadside cones (CC0 Kenney)
+    {
+      dest: 'traffic/cone.glb',
+      kind: 'glb',
+      category: 'prop',
+      license: 'CC0 1.0 (Kenney Car Kit)',
+      urls: [`${kenneyBase}cone.glb`, `${kenneyFallback}cone.glb`],
+    },
     {
       dest: 'traffic/Textures/colormap.png',
       kind: 'png',
-      category: 'traffic',
+      category: 'prop',
       license: 'CC0 1.0 (Kenney Car Kit)',
       urls: [`${kenneyBase}Textures/colormap.png`, `${kenneyFallback}Textures/colormap.png`],
     },
 
     // Poly Haven 1K PBR Textures (CC0)
-    {
-      dest: 'textures/asphalt_diff.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: asphalt_02)',
-      sourceNote: 'https://polyhaven.com/a/asphalt_02',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'asphalt_02',
-          'Diffuse',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg'
-        ),
-    },
-    {
-      dest: 'textures/asphalt_nor.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: asphalt_02)',
-      sourceNote: 'https://polyhaven.com/a/asphalt_02',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'asphalt_02',
-          'nor_gl',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg'
-        ),
-    },
-    {
-      dest: 'textures/asphalt_rough.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: asphalt_02)',
-      sourceNote: 'https://polyhaven.com/a/asphalt_02',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'asphalt_02',
-          'Rough',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg'
-        ),
-    },
-    {
-      dest: 'textures/cliff_diff.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: cliff_side)',
-      sourceNote: 'https://polyhaven.com/a/cliff_side',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'cliff_side',
-          'Diffuse',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_diff_1k.jpg'
-        ),
-    },
-    {
-      dest: 'textures/cliff_nor.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: cliff_side)',
-      sourceNote: 'https://polyhaven.com/a/cliff_side',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'cliff_side',
-          'nor_gl',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_nor_gl_1k.jpg'
-        ),
-    },
-    {
-      dest: 'textures/cliff_rough.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: cliff_side)',
-      sourceNote: 'https://polyhaven.com/a/cliff_side',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'cliff_side',
-          'Rough',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_rough_1k.jpg'
-        ),
-    },
-    {
-      dest: 'textures/coast_diff.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: coast_sand_rocks_02)',
-      sourceNote: 'https://polyhaven.com/a/coast_sand_rocks_02',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'coast_sand_rocks_02',
-          'Diffuse',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_rocks_02/coast_sand_rocks_02_diff_1k.jpg'
-        ),
-    },
-    {
-      dest: 'textures/coast_nor.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: coast_sand_rocks_02)',
-      sourceNote: 'https://polyhaven.com/a/coast_sand_rocks_02',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'coast_sand_rocks_02',
-          'nor_gl',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_rocks_02/coast_sand_rocks_02_nor_gl_1k.jpg'
-        ),
-    },
-    {
-      dest: 'textures/coast_rough.jpg',
-      kind: 'jpg',
-      category: 'pbr-texture',
-      license: 'CC0 1.0 (Poly Haven: coast_sand_rocks_02)',
-      sourceNote: 'https://polyhaven.com/a/coast_sand_rocks_02',
-      urls: [],
-      resolve: () =>
-        resolvePolyHavenUrl(
-          'coast_sand_rocks_02',
-          'Rough',
-          '1k',
-          'jpg',
-          'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_rocks_02/coast_sand_rocks_02_rough_1k.jpg'
-        ),
-    },
+    ...['asphalt_02', 'cliff_side', 'coast_sand_rocks_02'].flatMap((id) => {
+      const short = id.split('_')[0];
+      return [
+        { map: 'Diffuse', suffix: 'diff', phSuffix: 'diff' },
+        { map: 'nor_gl', suffix: 'nor', phSuffix: 'nor_gl' },
+        { map: 'Rough', suffix: 'rough', phSuffix: 'rough' },
+      ].map(({ map, suffix, phSuffix }) => ({
+        dest: `textures/${short}_${suffix}.jpg`,
+        kind: 'jpg',
+        category: 'pbr-texture',
+        license: `CC0 1.0 (Poly Haven: ${id})`,
+        sourceNote: `https://polyhaven.com/a/${id}`,
+        urls: [],
+        resolve: () =>
+          resolvePolyHavenUrl(
+            id,
+            map,
+            '1k',
+            'jpg',
+            `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/${id}/${id}_${phSuffix}_1k.jpg`
+          ),
+      }));
+    }),
 
-    // Poly Haven 1K Coastal HDRIs (CC0)
+    // Poly Haven 1K HDRIs (CC0)
     {
       dest: 'hdri/sunset.hdr',
       kind: 'hdr',
       category: 'hdri',
       license: 'CC0 1.0 (Poly Haven: belfast_sunset_puresky)',
-      sourceNote: 'https://polyhaven.com/a/belfast_sunset_puresky',
       urls: [],
       resolve: () =>
         resolvePolyHavenUrl(
@@ -402,7 +354,6 @@ async function main() {
       kind: 'hdr',
       category: 'hdri',
       license: 'CC0 1.0 (Poly Haven: kloofendal_48d_partly_cloudy_puresky)',
-      sourceNote: 'https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky',
       urls: [],
       resolve: () =>
         resolvePolyHavenUrl(
@@ -418,7 +369,6 @@ async function main() {
       kind: 'hdr',
       category: 'hdri',
       license: 'CC0 1.0 (Poly Haven: blue_lagoon_night)',
-      sourceNote: 'https://polyhaven.com/a/blue_lagoon_night',
       urls: [],
       resolve: () =>
         resolvePolyHavenUrl(
@@ -447,7 +397,9 @@ async function main() {
     path.join(OUT_DIR, 'manifest.json'),
     JSON.stringify(
       {
+        version: '2.0.0',
         generatedAt: new Date().toISOString(),
+        minPlayerCarTris: MIN_PLAYER_CAR_TRIS,
         totalFiles: manifest.length,
         totalBytes,
         assets: manifest,

@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "source": "Curated Real CA-1 GPS Corridor (Fallback)",
+    "generatedAt": "2026-12-25T09:34:19.134Z",
+    "totalLengthMeters": 10616,
+    "gpsSamples": [
+      {
+        "name": "Santa Monica South",
+        "lat": 34.001,
+        "lon": -118.4865,
+        "y": 18,
+        "zone": "santa-monica"
+      },
+      {
+        "name": "Santa Monica Pier",
+        "lat": 34.0092,
+        "lon": -118.4945,
+        "y": 18,
+        "zone": "santa-monica"
+      },
+      {
+        "name": "Ocean Ave / Wilshire",
+        "lat": 34.017,
+        "lon": -118.5015,
+        "y": 18,
+        "zone": "santa-monica"
+      },
+      {
+        "name": "Pacific Palisades",
+        "lat": 34.031,
+        "lon": -118.532,
+        "y": 19,
+        "zone": "malibu"
+      },
+      {
+        "name": "Malibu Surfrider",
+        "lat": 34.0369,
+        "lon": -118.6769,
+        "y": 21,
+        "zone": "malibu"
+      },
+      {
+        "name": "Point Dume Approach",
+        "lat": 34.022,
+        "lon": -118.78,
+        "y": 24,
+        "zone": "malibu"
+      },
+      {
+        "name": "Big Sur South",
+        "lat": 36.2704,
+        "lon": -121.8081,
+        "y": 29,
+        "zone": "big-sur"
+      },
+      {
+        "name": "Hurricane Point",
+        "lat": 36.3574,
+        "lon": -121.9022,
+        "y": 36,
+        "zone": "big-sur"
+      },
+      {
+        "name": "Bixby Approach",
+        "lat": 36.3685,
+        "lon": -121.9012,
+        "y": 40,
+        "zone": "bixby"
+      },
+      {
+        "name": "Bixby Creek Bridge",
+        "lat": 36.3714,
+        "lon": -121.9017,
+        "y": 40,
+        "zone": "bixby"
+      },
+      {
+        "name": "Bixby North",
+        "lat": 36.3755,
+        "lon": -121.9028,
+        "y": 39,
+        "zone": "big-sur"
+      },
+      {
+        "name": "Rocky Point",
+        "lat": 36.4015,
+        "lon": -121.9155,
+        "y": 33,
+        "zone": "garrapata"
+      },
+      {
+        "name": "Garrapata State Park",
+        "lat": 36.418,
+        "lon": -121.9255,
+        "y": 31,
+        "zone": "garrapata"
+      },
+      {
+        "name": "Big Sur Tunnel South",
+        "lat": 36.462,
+        "lon": -121.936,
+        "y": 28,
+        "zone": "garrapata"
+      },
+      {
+        "name": "Big Sur Tunnel North",
+        "lat": 36.48,
+        "lon": -121.939,
+        "y": 28,
+        "zone": "garrapata"
+      },
+      {
+        "name": "Point Lobos",
+        "lat": 36.5162,
+        "lon": -121.9426,
+        "y": 22,
+        "zone": "carmel"
+      },
+      {
+        "name": "Carmel South",
+        "lat": 36.544,
+        "lon": -121.928,
+        "y": 18,
+        "zone": "carmel"
+      },
+      {
+        "name": "Carmel-by-the-Sea",
+        "lat": 36.5552,
+        "lon": -121.9233,
+        "y": 18,
+        "zone": "carmel"
+      },
+      {
+        "name": "Carmel North",
+        "lat": 36.5655,
+        "lon": -121.92,
+        "y": 18,
+        "zone": "carmel"
+      }
+    ],
+    "compass": {
+      "north": "-Z",
+      "south": "+Z",
+      "westOcean": "-X",
+      "eastMountains": "+X"
+    }
+  },
+  "spine": [
+    [
+      -20,
+      18,
+      220
+    ],
+    [
+      0,
+      18,
+      0
+    ],
+    [
+      0,
+      18,
+      -260
+    ],
+    [
+      0,
+      18,
+      -540
+    ],
+    [
+      0,
+      18,
+      -860
+    ],
+    [
+      0,
+      18,
+      -980
+    ],
+    [
+      -22,
+      18,
+      -1200
+    ],
+    [
+      -78,
+      20,
+      -1620
+    ],
+    [
+      -145,
+      22,
+      -2120
+    ],
+    [
+      -110,
+      25,
+      -2680
+    ],
+    [
+      -35,
+      29,
+      -3260
+    ],
+    [
+      14,
+      34,
+      -3820
+    ],
+    [
+      -10,
+      38,
+      -4240
+    ],
+    [
+      6,
+      39.8,
+      -4470
+    ],
+    [
+      6,
+      40,
+      -4560
+    ],
+    [
+      6,
+      40,
+      -4760
+    ],
+    [
+      6,
+      40,
+      -4960
+    ],
+    [
+      6,
+      39.8,
+      -5050
+    ],
+    [
+      -55,
+      35,
+      -5440
+    ],
+    [
+      -108,
+      31,
+      -5920
+    ],
+    [
+      -40,
+      29,
+      -6360
+    ],
+    [
+      17,
+      28,
+      -6600
+    ],
+    [
+      17,
+      28,
+      -6660
+    ],
+    [
+      17,
+      28,
+      -6790
+    ],
+    [
+      17,
+      28,
+      -6920
+    ],
+    [
+      17,
+      28,
+      -6980
+    ],
+    [
+      -48,
+      24,
+      -7480
+    ],
+    [
+      -92,
+      20,
+      -8080
+    ],
+    [
+      -42,
+      18,
+      -8580
+    ],
+    [
+      -20,
+      18,
+      -8920
+    ],
+    [
+      -20,
+      18,
+      -9320
+    ],
+    [
+      -20,
+      18,
+      -9720
+    ],
+    [
+      -20,
+      18,
+      -10340
+    ]
+  ],
+  "coastline2D": [
+    [
+      -72,
+      220
+    ],
+    [
+      -52,
+      0
+    ],
+    [
+      -52,
+      -260
+    ],
+    [
+      -52,
+      -540
+    ],
+    [
+      -52,
+      -860
+    ],
+    [
+      -52,
+      -980
+    ],
+    [
+      -74,
+      -1200
+    ],
+    [
+      -130,
+      -1620
+    ],
+    [
+      -197,
+      -2120
+    ],
+    [
+      -162,
+      -2680
+    ],
+    [
+      -87,
+      -3260
+    ],
+    [
+      -38,
+      -3820
+    ],
+    [
+      -62,
+      -4240
+    ],
+    [
+      -46,
+      -4470
+    ],
+    [
+      -18,
+      -4560
+    ],
+    [
+      -18,
+      -4760
+    ],
+    [
+      -18,
+      -4960
+    ],
+    [
+      -46,
+      -5050
+    ],
+    [
+      -107,
+      -5440
+    ],
+    [
+      -160,
+      -5920
+    ],
+    [
+      -92,
+      -6360
+    ],
+    [
+      -35,
+      -6600
+    ],
+    [
+      -35,
+      -6660
+    ],
+    [
+      -35,
+      -6790
+    ],
+    [
+      -35,
+      -6920
+    ],
+    [
+      -35,
+      -6980
+    ],
+    [
+      -100,
+      -7480
+    ],
+    [
+      -144,
+      -8080
+    ],
+    [
+      -94,
+      -8580
+    ],
+    [
+      -72,
+      -8920
+    ],
+    [
+      -72,
+      -9320
+    ],
+    [
+      -72,
+      -9720
+    ],
+    [
+      -72,
+      -10340
+    ]
+  ],
+  "zones": [
+    {
+      "id": "santa-monica",
+      "title": "SANTA MONICA",
+      "subtitle": "Ocean Ave · Santa Monica Pier",
+      "minS": -300,
+      "maxS": 1423
+    },
+    {
+      "id": "malibu",
+      "title": "MALIBU COAST",
+      "subtitle": "Pacific Coast Highway · CA-1",
+      "minS": 1423,
+      "maxS": 3235
+    },
+    {
+      "id": "big-sur",
+      "title": "BIG SUR",
+      "subtitle": "Santa Lucia Cliffs · CA-1",
+      "minS": 3235,
+      "maxS": 4741
+    },
+    {
+      "id": "bixby",
+      "title": "BIXBY CREEK BRIDGE",
+      "subtitle": "Historic 1932 Arch · Elev 260 FT",
+      "minS": 4741,
+      "maxS": 5262
+    },
+    {
+      "id": "garrapata",
+      "title": "GARRAPATA COAST",
+      "subtitle": "Rocky Point & Granite Tunnel",
+      "minS": 5262,
+      "maxS": 8774
+    },
+    {
+      "id": "carmel",
+      "title": "CARMEL-BY-THE-SEA",
+      "subtitle": "Monterey Cypress Village",
+      "minS": 8774,
+      "maxS": 10816
+    }
+  ],
+  "landmarks": {
+    "santaMonicaPierS": 480,
+    "bixbyBridgeSpan": {
+      "start": 4801,
+      "end": 5202
+    },
+    "bigSurTunnelSpan": {
+      "start": 6924,
+      "end": 7182
+    },
+    "carmelEntryS": 9196
+  },
+  "towns": {
+    "santaMonica": {
+      "name": "Santa Monica",
+      "originZ": -260,
+      "plateauY": 18,
+      "minS": 220,
+      "maxS": 1181,
+      "avenuesX": [
+        46,
+        118,
+        190
+      ],
+      "avenueNames": [
+        "OCEAN AVE",
+        "2ND ST",
+        "4TH ST"
+      ],
+      "streetsZ": [
+        -260,
+        -420,
+        -580,
+        -740,
+        -900
+      ],
+      "streetNames": [
+        "COLORADO AVE",
+        "BROADWAY",
+        "SANTA MONICA BLVD",
+        "ARIZONA AVE",
+        "WILSHIRE BLVD"
+      ],
+      "plaza": {
+        "centerX": 68,
+        "centerZ": -215,
+        "widthX": 52,
+        "lengthZ": 56,
+        "spawnX": 54,
+        "spawnZ": -214,
+        "spawnYaw": 1.5707963267948966
+      },
+      "pier": {
+        "startX": -17,
+        "endX": -185,
+        "z": -260,
+        "width": 24,
+        "deckY": 17.8,
+        "ferrisX": -148,
+        "ferrisZ": -260
+      }
+    },
+    "carmel": {
+      "name": "Carmel-by-the-Sea",
+      "plateauY": 18,
+      "minS": 9077,
+      "maxS": 9876,
+      "centerXOffset": -20,
+      "avenuesX": [
+        28,
+        96,
+        158
+      ],
+      "avenueNames": [
+        "SCENIC RD",
+        "SAN CARLOS ST",
+        "JUNIPERO ST"
+      ],
+      "streetsZ": [
+        -8940,
+        -9120,
+        -9300,
+        -9480
+      ],
+      "streetNames": [
+        "OCEAN AVE",
+        "6TH AVE",
+        "7TH AVE",
+        "8TH AVE"
+      ],
+      "plaza": {
+        "centerX": 58,
+        "centerZ": -9210,
+        "widthX": 46,
+        "lengthZ": 52
+      }
+    }
+  }
+}
