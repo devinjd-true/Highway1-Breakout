@@ -1,0 +1,259 @@
+{
+  "generatedAt": "2026-12-25T05:06:28.262Z",
+  "totalFiles": 28,
+  "totalBytes": 16179833,
+  "assets": [
+    {
+      "path": "assets/draco/draco_decoder.wasm",
+      "kind": "wasm",
+      "category": "draco",
+      "license": "Apache-2.0",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/jsm/libs/draco/gltf/draco_decoder.wasm",
+      "bytes": 192420,
+      "cached": true
+    },
+    {
+      "path": "assets/draco/draco_decoder.js",
+      "kind": "js",
+      "category": "draco",
+      "license": "Apache-2.0",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/jsm/libs/draco/gltf/draco_decoder.js",
+      "bytes": 512465,
+      "cached": true
+    },
+    {
+      "path": "assets/draco/draco_wasm_wrapper.js",
+      "kind": "js",
+      "category": "draco",
+      "license": "Apache-2.0",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js",
+      "bytes": 58456,
+      "cached": true
+    },
+    {
+      "path": "assets/cars/ferrari.glb",
+      "kind": "glb",
+      "category": "player-car",
+      "license": "MIT (three.js examples)",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari.glb",
+      "bytes": 1681572,
+      "cached": true
+    },
+    {
+      "path": "assets/cars/ferrari_ao.png",
+      "kind": "png",
+      "category": "player-car",
+      "license": "MIT (three.js examples)",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/ferrari_ao.png",
+      "bytes": 21407,
+      "cached": true
+    },
+    {
+      "path": "assets/cars/gtr.glb",
+      "kind": "glb",
+      "category": "player-car",
+      "license": "Open-source Godot Arcade Car repo",
+      "source": "https://raw.githubusercontent.com/lucasthomaz97/Godot-Arcade-Car/main/assets/Nissan%20GTR.glb",
+      "bytes": 774684,
+      "cached": true
+    },
+    {
+      "path": "assets/cars/muscle_chassis.glb",
+      "kind": "glb",
+      "category": "player-car",
+      "license": "CC-BY-4.0 (Alexus16 via pmndrs/racing-game)",
+      "source": "https://raw.githubusercontent.com/pmndrs/racing-game/main/public/models/chassis-draco.glb",
+      "bytes": 42740,
+      "cached": true
+    },
+    {
+      "path": "assets/cars/muscle_wheel.glb",
+      "kind": "glb",
+      "category": "player-car",
+      "license": "CC-BY-4.0 (pmndrs/racing-game)",
+      "source": "https://raw.githubusercontent.com/pmndrs/racing-game/main/public/models/wheel-draco.glb",
+      "bytes": 4840,
+      "cached": true
+    },
+    {
+      "path": "assets/traffic/police.glb",
+      "kind": "glb",
+      "category": "police",
+      "license": "CC0 1.0 (Kenney Car Kit)",
+      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/police.glb",
+      "bytes": 195336,
+      "cached": true
+    },
+    {
+      "path": "assets/traffic/sedan.glb",
+      "kind": "glb",
+      "category": "traffic",
+      "license": "CC0 1.0 (Kenney Car Kit)",
+      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/sedan.glb",
+      "bytes": 172216,
+      "cached": true
+    },
+    {
+      "path": "assets/traffic/suv.glb",
+      "kind": "glb",
+      "category": "traffic",
+      "license": "CC0 1.0 (Kenney Car Kit)",
+      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/suv.glb",
+      "bytes": 207572,
+      "cached": true
+    },
+    {
+      "path": "assets/traffic/truck.glb",
+      "kind": "glb",
+      "category": "traffic",
+      "license": "CC0 1.0 (Kenney Car Kit)",
+      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/truck.glb",
+      "bytes": 176360,
+      "cached": true
+    },
+    {
+      "path": "assets/traffic/van.glb",
+      "kind": "glb",
+      "category": "traffic",
+      "license": "CC0 1.0 (Kenney Car Kit)",
+      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/van.glb",
+      "bytes": 175664,
+      "cached": true
+    },
+    {
+      "path": "assets/traffic/taxi.glb",
+      "kind": "glb",
+      "category": "traffic",
+      "license": "CC0 1.0 (Kenney Car Kit)",
+      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/taxi.glb",
+      "bytes": 175588,
+      "cached": true
+    },
+    {
+      "path": "assets/traffic/cone.glb",
+      "kind": "glb",
+      "category": "prop",
+      "license": "CC0 1.0 (Kenney Car Kit)",
+      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/cone.glb",
+      "bytes": 16696,
+      "cached": true
+    },
+    {
+      "path": "assets/traffic/Textures/colormap.png",
+      "kind": "png",
+      "category": "traffic",
+      "license": "CC0 1.0 (Kenney Car Kit)",
+      "source": "https://raw.githubusercontent.com/CagriCatik/RaceTrack/main/assets/kenney_car-kit/Models/GLB%20format/Textures/colormap.png",
+      "bytes": 11988,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/asphalt_diff.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: asphalt_02)",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "bytes": 731707,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/asphalt_nor.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: asphalt_02)",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "bytes": 1240122,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/asphalt_rough.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: asphalt_02)",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "bytes": 544032,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/cliff_diff.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: cliff_side)",
+      "source": "https://polyhaven.com/a/cliff_side",
+      "bytes": 859756,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/cliff_nor.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: cliff_side)",
+      "source": "https://polyhaven.com/a/cliff_side",
+      "bytes": 1007837,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/cliff_rough.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: cliff_side)",
+      "source": "https://polyhaven.com/a/cliff_side",
+      "bytes": 422579,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/coast_diff.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: coast_sand_rocks_02)",
+      "source": "https://polyhaven.com/a/coast_sand_rocks_02",
+      "bytes": 839184,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/coast_nor.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: coast_sand_rocks_02)",
+      "source": "https://polyhaven.com/a/coast_sand_rocks_02",
+      "bytes": 1265458,
+      "cached": true
+    },
+    {
+      "path": "assets/textures/coast_rough.jpg",
+      "kind": "jpg",
+      "category": "pbr-texture",
+      "license": "CC0 1.0 (Poly Haven: coast_sand_rocks_02)",
+      "source": "https://polyhaven.com/a/coast_sand_rocks_02",
+      "bytes": 627223,
+      "cached": true
+    },
+    {
+      "path": "assets/hdri/sunset.hdr",
+      "kind": "hdr",
+      "category": "hdri",
+      "license": "CC0 1.0 (Poly Haven: belfast_sunset_puresky)",
+      "source": "https://polyhaven.com/a/belfast_sunset_puresky",
+      "bytes": 1190247,
+      "cached": true
+    },
+    {
+      "path": "assets/hdri/noon.hdr",
+      "kind": "hdr",
+      "category": "hdri",
+      "license": "CC0 1.0 (Poly Haven: kloofendal_48d_partly_cloudy_puresky)",
+      "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "bytes": 1435119,
+      "cached": true
+    },
+    {
+      "path": "assets/hdri/neon.hdr",
+      "kind": "hdr",
+      "category": "hdri",
+      "license": "CC0 1.0 (Poly Haven: blue_lagoon_night)",
+      "source": "https://polyhaven.com/a/blue_lagoon_night",
+      "bytes": 1596565,
+      "cached": true
+    }
+  ]
+}
